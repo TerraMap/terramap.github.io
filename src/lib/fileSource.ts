@@ -7,7 +7,8 @@
 //    a NotFoundError ("The object can not be found here.").
 //  - Files the native app reads by path are read into memory, so they never change.
 // Wherever a file comes from a source that can be read again (a native path or
-// a File System Access handle), we remember how, so reload can get a fresh copy.
+// a dropped file's File System Access handle), we remember how, so reload can
+// get a fresh copy. Otherwise reload asks the user to open the file again.
 
 type Reread = () => Promise<File>;
 
@@ -35,39 +36,19 @@ export function isFileChangedError(error: unknown): boolean {
   return error.name === 'NotReadableError' || error.name === 'NotFoundError';
 }
 
-// The File System Access API (Chromium only, and off by default in Brave)
-// gives us a handle that can be read again. It isn't in TypeScript's DOM lib.
-interface OpenFilePickerOptions {
-  types?: { description?: string; accept: Record<string, string[]> }[];
-  excludeAcceptAllOption?: boolean;
-}
-type ShowOpenFilePicker = (options?: OpenFilePickerOptions) => Promise<FileSystemFileHandle[]>;
-
+// Drag-and-drop in Chromium browsers can give a File System Access handle,
+// which can be read again. Not for files dropped from folders Chrome blocks
+// (see below), though: those are read as plain files.
+//
+// Open World deliberately uses a plain <input type="file"> rather than the File
+// System Access picker (showOpenFilePicker): Chrome refuses to open files from
+// folders it considers "system" folders, which include Terraria's default save
+// folder on macOS (~/Library/Application Support/Terraria) and, on Windows,
+// Steam Cloud saves under Program Files. Cancelling that refusal looks the same to the page as the
+// user cancelling, so there's no way to fall back to another picker.
 function fromHandle(handle: FileSystemFileHandle): Promise<File> {
   const reread = () => handle.getFile();
   return reread().then((file) => rememberSource(file, reread));
-}
-
-/** Whether `openWorldFileWithPicker` can be used; otherwise fall back to an <input type="file">. */
-export function canUseOpenFilePicker(): boolean {
-  return typeof (window as { showOpenFilePicker?: ShowOpenFilePicker }).showOpenFilePicker === 'function';
-}
-
-/**
- * Shows the File System Access open-file picker for a world file. Resolves to
- * null if the user cancels.
- */
-export async function openWorldFileWithPicker(): Promise<File | null> {
-  const showOpenFilePicker = (window as unknown as { showOpenFilePicker: ShowOpenFilePicker }).showOpenFilePicker;
-  try {
-    const [handle] = await showOpenFilePicker({
-      types: [{ description: 'Terraria world', accept: { 'application/octet-stream': ['.wld'] } }],
-    });
-    return handle ? await fromHandle(handle) : null;
-  } catch (e) {
-    if (e instanceof DOMException && e.name === 'AbortError') return null;
-    throw e;
-  }
 }
 
 /**

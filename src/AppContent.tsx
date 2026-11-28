@@ -25,7 +25,7 @@ import { useNative } from './hooks/useNative';
 import { useTileSelection } from './hooks/useTileSelection';
 import { useUpdateCheck } from './hooks/useUpdateCheck';
 import { useWorldLoader } from './hooks/useWorldLoader';
-import { canUseOpenFilePicker, isFileChangedError, openWorldFileWithPicker, rereadFile } from './lib/fileSource';
+import { isFileChangedError, rereadFile } from './lib/fileSource';
 import { isNative, NATIVE_DOWNLOAD_URL, openNativeDownload, openWorldFileDialog } from './lib/native';
 import { findPylons } from './lib/pylons';
 import { readPlayerMap, type PlayerMap } from './lib/readPlayerMap';
@@ -260,25 +260,15 @@ export default function AppContent() {
     }
   }, [handleWorldFileSelect, setPlayerMap, t]);
 
-  // Prefer a picker that lets reload read the world again after Terraria saves
-  // it (see fileSource.ts): the native dialog, which gives a path, or the File
-  // System Access picker, which gives a file handle.
+  // Natively, the system dialog gives a path, so reload can read the world again
+  // after Terraria saves it. In a browser, a plain file input is the only picker
+  // that can open Terraria's save folders (see fileSource.ts).
   const handleOpenWorld = useCallback(() => {
-    if (isNative()) {
-      openWorldFileDialog().then(
-        (file) => { if (file) handleWorldFileSelect(file); },
-        (e: unknown) => {
-          console.error(e);
-          worldFileInputRef.current?.click();
-        },
-      );
-      return;
-    }
-    if (!canUseOpenFilePicker()) {
+    if (!isNative()) {
       worldFileInputRef.current?.click();
       return;
     }
-    openWorldFileWithPicker().then(
+    openWorldFileDialog().then(
       (file) => { if (file) handleWorldFileSelect(file); },
       (e: unknown) => {
         console.error(e);

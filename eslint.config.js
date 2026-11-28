@@ -35,7 +35,11 @@ export default defineConfig([
       "@typescript-eslint/no-confusing-void-expression": ["error", { ignoreArrowShorthand: true }],
       "@typescript-eslint/restrict-template-expressions": ["error", { allowNumber: true }],
       "@typescript-eslint/no-unnecessary-condition": "off",
-      "@typescript-eslint/no-non-null-assertion": "off"
+      "@typescript-eslint/no-non-null-assertion": "off",
+      "no-restricted-syntax": ["error", {
+        selector: "Identifier[name=/^(showOpenFilePicker|showSaveFilePicker|showDirectoryPicker)$/]",
+        message: "Chrome's File System Access pickers refuse to open Terraria's save folders (they're 'system' folders), with no way to fall back. Use an <input type=\"file\"> instead. See src/lib/fileSource.ts.",
+      }]
     }
   },
   pluginReact.configs.flat.recommended,

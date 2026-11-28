@@ -7,6 +7,33 @@ If you're looking for the cross-platform native  app, you can find it here: http
 
 If you're looking for the deprecated, no longer supported Windows-only app, you can find it here: https://terramap.github.io/windows.html
 
+## Manual Testing Before Release
+
+Automated tests can't cover how browsers and operating systems treat real files: browser permission prompts, protected folders, and files that change on disk. Before a release that touches opening, loading or reloading worlds, check these by hand.
+
+Use worlds in Terraria's **default save folders**, not copies elsewhere: Chrome blocks some of these folders for certain file APIs.
+
+| OS | Local worlds | Steam Cloud worlds |
+|---|---|---|
+| macOS | `~/Library/Application Support/Terraria/Worlds` | `~/Library/Application Support/Steam/userdata/<id>/105600/remote/worlds` |
+| Windows | `Documents\My Games\Terraria\Worlds` | `C:\Program Files (x86)\Steam\userdata\<id>\105600\remote\worlds` |
+| Linux | `~/.local/share/Terraria/Worlds` | `~/.local/share/Steam/userdata/<id>/105600/remote/worlds` |
+
+Where to test:
+
+- Web app in Chrome (or Edge)
+- Web app in Safari on macOS
+- Web app in Firefox
+- Native app on macOS and Windows
+
+In each, check:
+
+- [ ] **Open World** opens a local world and a Steam Cloud world.
+- [ ] **Folder** opens the Worlds folder, and the player map loads with the world.
+- [ ] **Drag and drop** opens a world file.
+- [ ] **Reload** after saving the world in Terraria loads the new save. If the browser can't read the file again, a prompt asks you to open it again, and opening it from there works.
+- [ ] Opening the **same file again** after Terraria saves it loads the new save.
+
 ## Native App Release Process
 
 The native (Tauri-based) desktop app is built and released by [.github/workflows/native-release.yml](.github/workflows/native-release.yml).
