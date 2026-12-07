@@ -22,7 +22,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm test
+      - run: npm run test:web
       - run: npm run build
 
   # Compiles the Tauri app (Linux only, debug, no installers) so Rust/npm
@@ -44,3 +44,5 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
       - run: npm ci
       - run: npx tauri build --config native/tauri.conf.json --debug --no-bundle --ci
+      # After the build, so dist/ exists for tauri::generate_context!.
+      - run: npm run test:rust

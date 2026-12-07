@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "start": "vite",
-    "test": "npm run lint && npm run typecheck && npm run vitest && npm run test:rust",
+    "test": "npm run test:web && npm run test:rust",
+    "test:web": "npm run lint && npm run typecheck && npm run vitest",
     "lint": "eslint",
     "dev": "vite",
     "build": "vite build",

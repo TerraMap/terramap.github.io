@@ -26,7 +26,8 @@ jobs:
           cache: npm
 
       - run: npm ci
-      - run: npm test
+      # Rust tests need GTK/WebKit libs; they run in ci.yml's native job.
+      - run: npm run test:web
       - name: Run performance tests
         continue-on-error: true
         run: |

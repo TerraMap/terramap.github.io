@@ -25,8 +25,16 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: native
+      - run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
       - run: npm ci
-      - run: npm test
+      - run: npm run test:web
+      # tauri::generate_context! needs dist/ to exist at compile time.
+      - run: npm run build
+      - run: npm run test:rust
 
   build:
     needs: test
