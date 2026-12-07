@@ -6,7 +6,9 @@ import { SupportLinks } from './SupportLinks';
 
 const AD_CLIENT = 'ca-pub-4263195580051724';
 const AD_SLOT = '9553900295';
-const AD_SCRIPT_SRC = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
+// The client param matches Google's own snippet, which Auto ads (anchor, side
+// rails) keys off of.
+const AD_SCRIPT_SRC = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AD_CLIENT}`;
 
 /**
  * Standard fixed banner sizes, widest first.

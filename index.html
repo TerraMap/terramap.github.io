@@ -40,7 +40,10 @@
 </head>
 
 <body style="margin: 0; overflow: hidden; height: 100vh; height: 100dvh; box-sizing: border-box;">
-  <div id="root" style="height: 100%;"></div>
+  <!-- Pinned to the viewport rather than sized from <body>: AdSense Auto ads writes
+       `height: auto !important` onto <html>/<body>, which would let the app grow to its
+       content height and, with body overflow hidden, leave the page unscrollable. -->
+  <div id="root" style="position: fixed; inset: 0;"></div>
   <script type="module" src="/src/main.tsx"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P6BJH8276R"></script>
   <script>
