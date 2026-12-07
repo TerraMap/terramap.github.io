@@ -16,8 +16,8 @@ import { useBlockNames } from '../hooks/useBlockNames';
 import useThemeMenuItems from '../hooks/useThemeMenuItems';
 import { useThemeName } from '../hooks/useThemeName';
 import { getShortcutByHandler } from '../lib/keyboardShortcuts';
-import { pylonName, type Pylon } from '../lib/pylons';
 import { sitePageUrl } from '../lib/native';
+import { pylonName, type Pylon } from '../lib/pylons';
 import { truncateString } from '../lib/string';
 import { DONATE_URL, GITHUB_URL } from '../lib/support';
 import type { BlockSet, WorldNpc } from '../types/settings';
@@ -452,7 +452,6 @@ export function Navbar({
       <input
         ref={directoryInputRef}
         type="file"
-        // @ts-expect-error webkitdirectory is not in the React type definitions
         webkitdirectory=""
         onChange={handleDirectoryChange}
         style={{ display: 'none', visibility: 'collapse', width: 0 }}
