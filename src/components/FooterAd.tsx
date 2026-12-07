@@ -193,13 +193,6 @@ export function FooterAd({ contentKey }: FooterAdProps) {
           style={{ display: 'inline-block', width: size.width, height: size.height }}
           data-ad-client={AD_CLIENT}
           data-ad-slot={AD_SLOT}
-          // The slot is a responsive unit in AdSense, and on some phones
-          // (seen in Firefox on Android) AdSense still applies "full-width
-          // responsive" to it: it served a 308x250 ad into the 320x50 box and
-          // wrote `height: auto !important` onto every ancestor up to #root to
-          // fit it, which stretched the app past the viewport and broke
-          // scrolling. This is Google's documented switch for turning that off.
-          data-full-width-responsive="false"
         />
       )}
       {showSupport && (
