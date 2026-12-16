@@ -5,10 +5,14 @@ import { isNative } from '../lib/native';
 import { SupportLinks } from './SupportLinks';
 
 const AD_CLIENT = 'ca-pub-4263195580051724';
-const AD_SLOT = '9553900295';
-// The client param matches Google's own snippet, which Auto ads (anchor, side
-// rails) keys off of.
-const AD_SCRIPT_SRC = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AD_CLIENT}`;
+/**
+ * "TerraMap Fixed 728x90", a fixed-size display unit. The old unit (9553900295)
+ * was responsive, so AdSense would sometimes serve a larger ad than the box
+ * (see data-full-width-responsive below). A fixed unit serves the width and
+ * height set on the <ins>, so the sizes below still apply.
+ */
+const AD_SLOT = '6037074391';
+const AD_SCRIPT_SRC = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
 
 /**
  * Standard fixed banner sizes, widest first.
@@ -193,6 +197,12 @@ export function FooterAd({ contentKey }: FooterAdProps) {
           style={{ display: 'inline-block', width: size.width, height: size.height }}
           data-ad-client={AD_CLIENT}
           data-ad-slot={AD_SLOT}
+          // Stops AdSense from "full-width responsive" sizing on phones. Seen in
+          // Firefox on Android: it served a 308x250 ad into the 320x50 box and
+          // wrote `height: auto !important` onto every ancestor up to #root to
+          // fit it, which stretched the app past the viewport and broke
+          // scrolling.
+          data-full-width-responsive="false"
         />
       )}
       {showSupport && (

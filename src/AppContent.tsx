@@ -35,15 +35,6 @@ import { sets } from './sets';
 // The descriptive <title> from index.html, which search results show.
 const DEFAULT_TITLE = document.title;
 
-/**
- * Sizes the app's outer wrappers from their insets instead of `height: 100%`.
- * In Firefox on Android, AdSense serves an oversized ad into the footer and
- * writes `height: auto !important` inline onto every ancestor up to #root to
- * fit it, which beats any height we set. An absolutely positioned box with
- * `inset: 0` gets its height from top/bottom, so that override has no effect.
- */
-const FILL_PARENT: React.CSSProperties = { position: 'absolute', inset: 0 };
-
 function NotificationBridge({ notificationRef }: { notificationRef: React.RefObject<ReturnType<typeof App.useApp>['notification'] | null> }) {
   const { notification } = App.useApp();
   notificationRef.current = notification;
@@ -386,15 +377,15 @@ export default function AppContent() {
   useKeyboardShortcuts(shortcutHandlers);
 
   return (
-    <AntApp style={FILL_PARENT}>
+    <AntApp style={{ height: '100%' }}>
       <NotificationBridge notificationRef={notificationRef} />
       <UpdateNotifier />
       <div
         {...dragProps}
-        style={{ ...FILL_PARENT, backgroundColor: colorBgContainer }}
+        style={{ height: '100%', position: 'relative', backgroundColor: colorBgContainer }}
       >
         <DropOverlay isDragging={isDragging} invalidDrop={invalidDrop} />
-        <Layout style={FILL_PARENT}>
+        <Layout style={{ height: '100%' }}>
           <Layout.Header style={{ backgroundColor: colorBgBase, height: 'auto', lineHeight: 'normal', padding: '8px', display: 'flex', alignItems: 'center' }}>
             <Navbar
               directoryInputRef={directoryInputRef}

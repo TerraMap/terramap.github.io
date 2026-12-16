@@ -40,9 +40,10 @@
 </head>
 
 <body style="margin: 0; overflow: hidden; height: 100vh; height: 100dvh; box-sizing: border-box;">
-  <!-- Sized from its insets, not its height: AdSense can force `height: auto !important`
-       onto it (see FILL_PARENT in src/AppContent.tsx). -->
-  <div id="root" style="position: fixed; inset: 0;"></div>
+  <!-- Sized from the viewport rather than `height: 100%`, so it still fills the screen if
+       AdSense writes `height: auto !important` onto <html>/<body>. Not `position: fixed`:
+       while #root was a fixed layer, Auto ads all but stopped showing its anchor ad. -->
+  <div id="root" style="height: 100vh; height: 100dvh;"></div>
   <script type="module" src="/src/main.tsx"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P6BJH8276R"></script>
   <script>
