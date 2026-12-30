@@ -68,15 +68,18 @@
       </div>
 
       <h2 id="steam-cloud">Steam Cloud worlds</h2>
-      <p>Worlds and characters saved to the Steam Cloud are kept in Steam's own folder instead, under your Steam user
-        ID and Terraria's app ID (105600):</p>
+      <p>Worlds and characters saved to the Steam Cloud are kept in Steam's own folder instead, under your Steam
+        account ID and Terraria's app ID (105600). Inside <code>remote</code>, worlds are in <code>worlds</code> and
+        characters are in <code>players</code>:</p>
       <ul>
         <li><b>Windows:</b> <code>C:\Program Files (x86)\Steam\userdata\{YOUR_USER_ID}\105600\remote</code></li>
         <li><b>macOS:</b> <code>~/Library/Application Support/Steam/userdata/{YOUR_USER_ID}/105600/remote</code></li>
         <li><b>Linux:</b> <code>~/.local/share/Steam/userdata/{YOUR_USER_ID}/105600/remote</code></li>
       </ul>
-      <p>If there are several numbered folders under <code>userdata</code>, check each one for a <code>105600</code>
-        folder.</p>
+      <p><code>{YOUR_USER_ID}</code> is the short number Steam shows as your Friend Code, not the 17-digit SteamID.
+        If you only have your profile link, this
+        <a href="https://steamvaults.org/tools/steam-folder-finder">Steam folder finder</a> can work it out. Or check
+        each numbered folder under <code>userdata</code> for a <code>105600</code> folder.</p>
 
       <h2 id="modded">Modded worlds (tModLoader)</h2>
       <p>tModLoader keeps its worlds in a <code>tModLoader</code> folder inside the Terraria folders above, for
